@@ -213,8 +213,10 @@ struct LLMBrainModeRoundTripTests {
     }
 
     @Test func legacyPreferencesJSONDefaultsRoutingPolicy() throws {
-        let legacyJSON = Data(#"{"mode":"byok","primaryProvider":"openai","primaryModel":"gpt-4o","fallbackChain":[]}"#
-            .utf8)
+        let legacyJSON = Data(
+            #"{"mode":"byok","primaryProvider":"openai","primaryModel":"gpt-4o","fallbackChain":[]}"#
+                .utf8
+        )
         let decoded = try JSONDecoder().decode(LLMPreferencesGetResponse.self, from: legacyJSON)
         #expect(decoded.routingPolicy == .autoSmart)
     }
